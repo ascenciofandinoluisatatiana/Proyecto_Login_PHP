@@ -1,5 +1,16 @@
+:root {
+    --color-principal:   #ff6b9c;
+    --color-secundario:  pink;
+    --color-hover:       rgb(255, 107, 156);
+    --color-fondo-nav:   pink;
+    --color-texto:       white;
+    --color-sombra:      rgb(255, 89, 144);
+    --color-linea:       rgb(255, 107, 156);
+    --color-pag:         pink;
+}
+
 body {
-    min-height: 100vh;
+    max-height: 150vh;
 
     background-image: 
         linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
@@ -14,13 +25,13 @@ body {
         display: flex;
         flex-direction: row;
         justify-content: space-between;
-        align-items: center;
+        align-items: center !important;
         flex-wrap: wrap;
         gap: 20px;
         
-        margin: 10px;
+        margin: 20px;
         padding: 20px;
-        background-color: pink;
+        background-color: var(--color-secundario);
         border-radius: 30px;
         width: auto;
         height: auto;
@@ -64,7 +75,7 @@ body {
             }
                 .boten:hover{
                     padding: 10px;
-                    background-color: rgb(255, 107, 156);
+                    background-color: var(--color-principal);
                     border-radius: 15px;
 
                     transform: translateY(-6px);
@@ -80,19 +91,19 @@ body {
                     font-family: "DM Serif Display", serif;
                     font-weight: 400;
                     font-style: italic;
-                    color: rgb(255, 107, 156);
+                    color: var(--color-principal);
 
                     transition: transform .10s ease;
                 }
                     .btn-primary:hover{
-                        background-color: rgb(255, 107, 156);
+                        background-color: var(--color-principal);
                         box-shadow: 0 0 10px white;
                         color: white;
                         transform: translateY(-6px);
                     }
                 .btn-outline-primary{
                     padding: 10px;
-                    background-color: rgb(255, 107, 156);
+                    background-color: var(--color-principal);
                     border-radius: 15px;
                     border: none;
 
@@ -112,7 +123,7 @@ body {
 /*LOGIN*/
         #exampleModal .modal-dialog,
         #modalRegistro .modal-dialog {
-            max-width: 600px; 
+            max-width: 700px; 
             width: 90%;
         }
         .modal-dialog{
@@ -120,7 +131,7 @@ body {
             flex-direction: row;
             gap: 20px;
             padding: 30px;
-            background-color: pink;
+            background-color: var(--color-secundario);
             border-radius: 30px;
             box-shadow: 0 0 40px white;
             width: 90%;
@@ -147,11 +158,12 @@ body {
                         color: white;
                     }
                         .btn-primarys{
-                            display: block;
-                            margin-right: 10px;
-                            margin-left: auto;
+                            display: flex;
+                            justify-content: center;
+                            align-items: center;
+                            margin: 0 auto;
                             padding: 10px;
-                            background-color: pink;
+                            background-color: var(--color-secundario);
                             border-radius: 15px;
                             border: none;
                             color: black;
@@ -164,7 +176,7 @@ body {
                             .btn-primarys:hover{
                                 background-color: white;
                                 box-shadow: 0 0 20px rgb(255, 107, 156);
-                                color: rgb(255, 107, 156);
+                                color: var(--color-principal);
 
                                 transform: translateY(-6px);
                             }
@@ -181,6 +193,13 @@ body {
                                 color: rgb(252, 61, 125);
                                 text-shadow: 0 0 10px white;
                             }
+                    .botonLimRes{
+                        display: flex;
+                        justify-content: space-evenly;
+                        align-items: center;
+                        width: 100%;
+                        margin-top: 20px;
+                    }
                     .form-label{
                         font-family: "PT Serif", serif;
                         font-weight: 400;
@@ -202,6 +221,49 @@ body {
                         .recu-input:hover{
                             color: rgb(253, 79, 137) !important;
                         }
+            /* ===== SELECT ===== */
+            select.form-control{
+                background-color: #FDEDEF;
+                color: #000000;
+                border: 2px solid var(--color-principal);
+                border-radius: 10px;
+                padding: 10px;
+                font-family: "PT Serif", serif;
+                cursor: pointer;
+                transition: .2s ease;
+
+                appearance: none;
+                -webkit-appearance: none;
+                -moz-appearance: none;
+
+                background-image:
+                    linear-gradient(45deg, transparent 50%, var(--color-principal) 50%),
+                    linear-gradient(135deg, var(--color-principal) 50%, transparent 50%);
+                background-position:
+                    calc(100% - 18px) calc(50% - 3px),
+                    calc(100% - 12px) calc(50% - 3px);
+                background-size: 6px 6px;
+                background-repeat: no-repeat;
+            }
+                select.form-control:hover{
+                    box-shadow: 0 0 10px var(--color-sombra);
+                }
+                select.form-control:focus{
+                    border-color: var(--color-principal);
+                    box-shadow: 0 0 10px var(--color-sombra);
+                    outline: none;
+                }
+                /* Opciones */
+                select.form-control option{
+                    background-color: #FFF0F5;
+                    color: #000000;
+                    font-family: "PT Serif", serif;
+                }
+
+                    select.form-control option:disabled{
+                        color: #888;
+                        background-color: #FFE3EC;
+                    }
 
 /*PAGINA PRINCIPAL*/
     .conte-caruu{
@@ -229,7 +291,7 @@ body {
                 font-weight: 400;
                 font-style: italic;
                 color: white;
-                text-shadow: 0 0 20px rgb(255, 89, 144);
+                text-shadow: 0 0 20px var(--color-sombra);
             }
 
             .text{
@@ -293,7 +355,7 @@ body {
                     box-shadow: 0 0 30px rgb(255, 255, 255);
                     transform: scale(1.05);
                 }
-                 .carousel-inner {
+                .carousel-inner {
                     max-width: 450px;
                     max-height: 500px;
                 }
@@ -324,7 +386,7 @@ body {
                         text-shadow: 0 0 20px black;
                     }
 .linea{
-    background-color: rgb(255, 107, 156);
+    background-color: var(--color-principal);
     width: 100%;
     height: 30px;
 }
@@ -332,7 +394,7 @@ body {
     .pag2,
     .pag4,
     .pag3{
-        background-color: pink;
+        background-color: var(--color-secundario);
         padding: 30px;
         margin: 0;
 
@@ -347,7 +409,7 @@ body {
             margin: 30px auto;
             padding: 10px;
             background-color: white;
-            box-shadow: 0 0 10px rgb(255, 107, 156);
+            box-shadow: 0 0 10px var(--color-principal);
             border-radius: 30px;
             width: 90%;
             height: auto;
@@ -357,7 +419,7 @@ body {
             font-size: 40px;
             font-weight: 400;
             font-style: italic;
-            color: rgb(255, 107, 156);
+            color: var(--color-principal);
         }
 
         .con-imgservi{
@@ -553,7 +615,7 @@ body {
         min-width: 200px;
         font-size: 15px;
 
-        background-color: rgb(255, 107, 156);
+        background-color: var(--color-principal);
         padding: 30px;
         color: black;
         text-align: center;
@@ -572,7 +634,8 @@ body {
     nav{
         display: flex;
         flex-direction: row;
-        justify-content: center;flex-wrap: wrap;
+        justify-content: space-evenly;
+        flex-wrap: wrap;
     }
         .enlaces{
             display: flex;
@@ -581,5 +644,444 @@ body {
             justify-content: center;
         }
 }
-           
                     
+/* ── Botón modo oscuro ── */
+.botones-tema {
+    display: flex;
+    align-items: center;
+    margin-right: 60px !important;
+    padding: 10px;
+    justify-content: end;
+}
+    .btn-tema {
+        background-color: black;
+        border: 2px solid black;
+        box-shadow: 0 0 30px white;
+        border-radius: 50%;
+        width: 46px;
+        height: 46px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        color: white;
+        transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+        .btn-tema:hover {
+            transform: translateY(-4px);
+            background-color: white;
+            border: 1px solid black;
+            box-shadow: 0 0 12px black;
+            color: black;
+        }
+
+/* Modo oscuro */
+.modo-oscuro {
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)),
+        url("img/fondo.png");
+    background-color: #111;
+}
+    /* Nav en modo oscuro */
+    .modo-oscuro nav {
+        background-color: #ffffff;
+        box-shadow: 0 0 20px white;
+    }
+        /* Texto del logo */
+        .modo-oscuro .textlogo {
+            color: #000000;
+        }
+        /* Links del menú */
+        body.modo-oscuro .boten {
+            color: #000000;
+        }
+            body.modo-oscuro .boten:hover {
+                background-color: rgb(0, 0, 0);
+                color: rgb(255, 255, 255);
+                box-shadow: 0 0 10px black;
+            }
+        /* Botones del menú */
+        body.modo-oscuro .btn-primary {
+            background-color: #000000;
+            color: #ffffff;
+        }
+            body.modo-oscuro .btn-primary:hover {
+                background-color: #ffffff;
+                color: rgb(0, 0, 0);
+                box-shadow: 0 0 10px black;
+            }
+        body.modo-oscuro .btn-outline-primary {
+            background-color: #ffffff;
+            color: #000000;
+            box-shadow: 0 0 10px black;
+        }
+            body.modo-oscuro .btn-outline-primary:hover {
+                background-color: #000000;
+                color: white;
+            }
+    /* Títulos y textos del hero */
+    body.modo-oscuro .tit h2 {
+        color: #ffffff;
+        text-shadow: 0 0 20px rgba(255,255,255,0.15) ;
+    }
+    body.modo-oscuro .text {
+        color: #ffffff ;
+    }
+        /* Imágenes decorativas */
+        body.modo-oscuro .des1,
+        body.modo-oscuro .des2 {
+            box-shadow: 0 0 20px white ;
+        }
+    /* Línea separadora */
+    body.modo-oscuro .linea {
+        background-color: #000000 ;
+    }
+    /* Secciones pag2, pag3, pag4 */
+    body.modo-oscuro .pag2,
+    body.modo-oscuro .pag3,
+    body.modo-oscuro .pag4 {
+        background-color: #ffffff ;
+    }
+        /* Título de sección */
+        body.modo-oscuro .titulo {
+            background-color: #000000 ;
+            color: #ffffff ;
+            box-shadow: 0 0 10px gray ;
+        }
+            /* Texto de servicios */
+            body.modo-oscuro .textservi {
+                color: #000000 ;
+            }
+            /* Tarjetas de ofertas y diseños */
+            body.modo-oscuro .tardipo,
+            body.modo-oscuro .tarofe {
+                background-color: #ffffff ;
+                box-shadow: 0 0 10px black ;
+            }
+            body.modo-oscuro .tardipo:hover,
+            body.modo-oscuro .tarofe:hover {
+                box-shadow: 0 0 20px black ;
+            }
+    /* Footer */
+    body.modo-oscuro .pie {
+        background-color: #000000 ;
+        color: #ffffff ;
+    }
+    
+    /* Modales en modo oscuro */
+    body.modo-oscuro .modal-content {
+        background-color: #ffffff !important;
+        border: 1px solid #000000;
+    }
+    body.modo-oscuro .modal-header,
+    body.modo-oscuro .modal-footer {
+        background-color: #ffffff !important;
+        color: black;
+        border-color: #000000;
+    }
+    body.modo-oscuro .modal-title {
+        color: #000000 ;
+    }
+    body.modo-oscuro .modal-body {
+        background-color: #ffffff ;
+        color: #000000 ;
+    }
+    body.modo-oscuro .form-label {
+        color: #000000 ;
+    }
+    body.modo-oscuro .form-control {
+        background-color: #ffffff ;
+        color: #000000 ;
+        border-color: #000000 ;
+    }
+        body.modo-oscuro .form-control:focus {
+            border-color: #000000 !important;
+            box-shadow: 0 0 5px black !important;
+        }
+    
+    body.modo-oscuro .btn-primarys {
+        background-color: #000000 ;
+        color: #ffffff ;
+    }
+        body.modo-oscuro .btn-primarys:hover {
+            background-color: #ffffff ;
+            color: rgb(0, 0, 0) ;
+            box-shadow: 0 0 15px black ;
+        }
+    body.modo-oscuro .bot-mofo {
+        color: #000000 ;
+    }
+        body.modo-oscuro .bot-mofo:hover {
+            color: #ffffff ;
+            text-shadow: 0 0 5px black;
+        }
+    body.modo-oscuro .recu-input {
+        color: #000000 ;
+    }
+        body.modo-oscuro .recu-input:hover {
+            color: #000000 ;
+        }
+    body.modo-oscuro .modal-dialog {
+        background-color: #ffffff ;
+        border: 1px solid rgb(255, 255, 255);
+        box-shadow: 0 0 40px white ;
+    }
+    /* Alertas en modo oscuro */
+    body.modo-oscuro .alert-danger {
+        background-color: #ff4b4b ;
+        border: 1px solid rgb(255, 255, 255);
+        box-shadow: 0 0 5px #ff4b4b ;
+        color: #ffffff ;
+    }
+    body.modo-oscuro .alert-success {
+        background-color: #78ff78 ;
+        border: 1px solid black;
+        box-shadow: 0 0 5px #ffffff ;
+        color: #ffffff ;
+    }
+    body.modo-oscuro .alert-warning {
+        background-color: #efef6c ;
+        box-shadow: 0 0 5px #efef6c ;
+        border: 1px solid black;
+        color: #000000 ;
+    }
+    /* Textos pequeños */
+    body.modo-oscuro .text-muted {
+        color: #777 ;
+    }
+    body.modo-oscuro small {
+        color: #888 ;
+    }
+    /* Checklist requisitos contraseña */
+    body.modo-oscuro .req-item {
+        color: #000000 ;
+    }
+    body.modo-oscuro .req-item.cumplido {
+        color: #6abf6a ;
+    }
+    body.modo-oscuro .req-item.pendiente {
+        color: #cc6666 ;
+    }
+    /* Carrusel */
+    body.modo-oscuro #carouselExampleFade {
+        box-shadow: 0 0 20px white ;
+    }
+    body.modo-oscuro .carousel-caption h5 {
+        color: #ffffff ;
+    }
+    body.modo-oscuro .carousel-caption p {
+        color: #ffffff ;
+    }
+
+/*Estilos de index principal*/
+.req-item {
+        font-family: 'DM Serif Display', serif;
+        font-style: italic;
+        font-size: 13px;
+        color: #888;
+        margin: 3px 0;
+        transition: color 0.25s ease;
+    }
+    .req-item.cumplido {
+        color: #28a745;
+    }
+    .req-item.pendiente {
+        color: #cc0044;
+    }
+    .campo-pass-wrap {
+        position: relative;
+    }
+    .campo-pass-wrap input {
+        padding-right: 44px;
+    }
+    .btn-ojo {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        line-height: 1;
+        display: flex;
+        align-items: center;
+    }
+    .btn-ojo:focus { outline: none; }
+
+
+/*Estilos de index dashboard*/
+.dashboard-contenedor {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+            gap: 30px;
+            padding: 40px;
+        }
+        .dashboard-titulo {
+            font-family: "DM Serif Display", serif;
+            font-size: 45px;
+            font-style: italic;
+            color: white;
+            text-shadow: 0 0 20px rgb(255, 89, 144);
+            text-align: center;
+        }
+        .tarjeta-perfil {
+            background-color: pink;
+            border-radius: 30px;
+            box-shadow: 0 0 30px white;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .tarjeta-perfil h4 {
+            font-family: "DM Serif Display", serif;
+            font-style: italic;
+            font-size: 28px;
+            color: white;
+            text-align: center;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+        .perfil-fila {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 5px;
+            border-bottom: 1px solid rgba(255,255,255,0.4);
+            padding-bottom: 10px;
+            margin: 5px;
+        }
+        .perfil-etiqueta {
+            font-family: "DM Serif Display", serif;
+            font-style: italic;
+            font-weight: bold;
+            color: white;
+            font-size: 16px;
+            letter-spacing: .7px;
+        }
+        .perfil-valor {
+            font-family: "DM Serif Display", serif;
+            font-style: italic;
+            color: rgb(0, 0, 0);
+            font-size: 16px;
+            text-align: right;
+        }
+        .botones-dashboard {
+            display: flex;
+            flex-direction: row;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .btn-cerrar-sesion {
+            padding: 12px 30px;
+            background-color: rgb(255, 107, 156);
+            border-radius: 15px;
+            border: none;
+            font-family: "DM Serif Display", serif;
+            font-size: 18px;
+            font-style: italic;
+            color: white;
+            text-decoration: none;
+            transition: transform .10s ease;
+        }
+        .btn-cerrar-sesion:hover {
+            background-color: white;
+            color: rgb(255, 107, 156);
+            box-shadow: 0 0 20px white;
+            transform: translateY(-6px);
+        }
+        .btn-volver {
+            padding: 12px 30px;
+            background-color: white;
+            border-radius: 15px;
+            border: none;
+            font-family: "DM Serif Display", serif;
+            font-size: 18px;
+            font-style: italic;
+            color: rgb(255, 107, 156);
+            text-decoration: none;
+            transition: transform .10s ease;
+        }
+        .btn-volver:hover {
+            background-color: rgb(255, 107, 156);
+            color: white;
+            box-shadow: 0 0 20px white;
+            transform: translateY(-6px);
+        }
+
+/* Estilos migrados desde atributos style="" sueltos en index.php */
+.modal-menor-edad-content {
+    border-radius: 20px;
+    padding: 20px;
+}
+.modal-menor-edad-icono {
+    font-size: 60px;
+}
+.modal-menor-edad-titulo {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    color: rgb(255, 107, 156);
+    margin-top: 10px;
+}
+.modal-menor-edad-texto {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    color: #555;
+    margin-top: 10px;
+}
+.alert-texto-pequeno {
+    font-size: 13px;
+}
+.msg-recuperar {
+    display: none;
+    margin-bottom: 12px;
+}
+.alert-recuperar {
+    font-size: 13px;
+    margin: 0;
+}
+.texto-serif-italic {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+}
+.checklist-contrasena {
+    margin-top: 8px;
+    padding: 10px 14px;
+    background: #fff0f5;
+    border-radius: 12px;
+    border: 1px solid #f8c8d8;
+    display: none;
+}
+.checklist-titulo {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    color: #a0004a;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 6px;
+}
+.req-coincide {
+    margin-top: 8px;
+    display: none;
+}
+.msg-edad-error {
+    color: red;
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    display: none;
+}
+.msg-edad-ok {
+    color: green;
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    display: none;
+}
